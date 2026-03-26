@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Lunivo</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-lunivo-dark font-sans antialiased min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+
+        {{-- Logo --}}
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-lunivo-green to-lunivo-blue flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <span class="text-white font-semibold text-2xl tracking-tight">Lunivo</span>
+            </div>
+            <p class="text-gray-500 text-sm">Mulai kelola sosial mediamu hari ini.</p>
+        </div>
+
+        {{-- Card --}}
+        <div class="card-lunivo p-8">
+            <h2 class="text-white font-semibold text-xl mb-1">Buat akun baru</h2>
+            <p class="text-gray-500 text-sm mb-6">Gratis selamanya untuk akun personal</p>
+
+            <form method="POST" action="{{ route('register') }}" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1.5">Nama lengkap</label>
+                    <input type="text" name="name" value="{{ old('name') }}"
+                           placeholder="John Doe"
+                           class="input-lunivo @error('name') border-red-500 @enderror"
+                           required autofocus>
+                    @error('name')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1.5">Email</label>
+                    <input type="email" name="email" value="{{ old('email') }}"
+                           placeholder="kamu@email.com"
+                           class="input-lunivo @error('email') border-red-500 @enderror"
+                           required>
+                    @error('email')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1.5">Password</label>
+                    <input type="password" name="password"
+                           placeholder="Minimal 8 karakter"
+                           class="input-lunivo @error('password') border-red-500 @enderror"
+                           required>
+                    @error('password')
+                        <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1.5">Konfirmasi password</label>
+                    <input type="password" name="password_confirmation"
+                           placeholder="Ulangi password"
+                           class="input-lunivo"
+                           required>
+                </div>
+
+                <button type="submit" class="btn-primary w-full justify-center flex items-center gap-2 mt-2">
+                    Buat Akun Gratis
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="text-lunivo-green hover:text-lunivo-green/80 transition-colors font-medium">
+                Masuk di sini
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>

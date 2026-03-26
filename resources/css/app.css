@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Lunivo Base Styles */
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-lunivo-dark text-white font-sans;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-lunivo-dark-2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-lunivo-dark-3 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-lunivo-green;
+  }
+}
+
+@layer components {
+  /* Gradient Text Lunivo */
+  .text-gradient-lunivo {
+    @apply bg-gradient-to-r from-lunivo-green via-lunivo-blue to-lunivo-amber;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card Style */
+  .card-lunivo {
+    @apply bg-lunivo-dark-2 border border-lunivo-dark-3 rounded-2xl;
+  }
+
+  /* Button Primary */
+  .btn-primary {
+    @apply bg-gradient-to-r from-lunivo-green to-lunivo-blue
+           text-white font-medium px-5 py-2.5 rounded-xl
+           hover:opacity-90 transition-all duration-200
+           active:scale-95;
+  }
+
+  /* Button Ghost */
+  .btn-ghost {
+    @apply border border-lunivo-dark-3 text-gray-400
+           px-5 py-2.5 rounded-xl hover:border-lunivo-green
+           hover:text-lunivo-green transition-all duration-200;
+  }
+
+  /* Input Style */
+  .input-lunivo {
+    @apply w-full bg-lunivo-dark-3 border border-lunivo-dark-3
+           rounded-xl px-4 py-3 text-white placeholder-gray-500
+           focus:outline-none focus:border-lunivo-green
+           focus:ring-1 focus:ring-lunivo-green
+           transition-all duration-200 text-sm;
+  }
+
+  /* Sidebar item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl
+           text-gray-400 hover:text-white hover:bg-lunivo-dark-3
+           transition-all duration-200 text-sm font-medium;
+  }
+
+  .nav-item.active {
+    @apply bg-gradient-to-r from-lunivo-green/20 to-lunivo-blue/20
+           text-white border border-lunivo-green/30;
+  }
+
+  /* Badge */
+  .badge {
+    @apply text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+
+  .badge-green {
+    @apply badge bg-lunivo-green/15 text-lunivo-green;
+  }
+
+  .badge-blue {
+    @apply badge bg-lunivo-blue/15 text-lunivo-blue;
+  }
+
+  .badge-amber {
+    @apply badge bg-lunivo-amber/15 text-lunivo-amber;
+  }
+}
